@@ -1,6 +1,6 @@
 # SciCode-Verified dataset
 
-This directory contains the source of truth and the derived v2.2 release for the corrected
+This directory contains the source of truth and the derived v2.3 release for the corrected
 SciCode test benchmark.
 
 ## Release snapshot
@@ -12,11 +12,39 @@ SciCode test benchmark.
 | Scored subproblems | 287 |
 | Problem files changed from upstream | 63 |
 | Problems with target patches | 40 |
-| Dataset version | v2.2 |
+| Dataset version | v2.3 |
 
 The three unscored subproblems (`13.6`, `62.1`, and `76.3`) are official SciCode skip steps. Their
 reference implementations are inserted into the cumulative program for later steps, but they are
 not generated or counted.
+
+## v2.3 specification and verifier refinements
+
+Round [`ledger/R10.jsonl`](../ledger/R10.jsonl) resolves residual specification ambiguities and
+tightens three unit tests, without altering any frozen HDF5 target values (`test_data_cleaned.h5`
+retains the `v2.2` MD5 `32c5602f2bf08393f917f03ff0b80d40`):
+
+- **13.9** (and **13.10** cascade): explicitly specifies applying inner-boundary symmetry
+  before outer outgoing-wave boundary conditions on shared octant edges.
+- **13.13 & 13.15**: explicitly specifies that constraint checkpoints are recorded after
+  each `t_check` interval (`t = t_check, 2*t_check, ..., t_max`, excluding `t = 0`).
+- **14.2**: raises `Navg` from `4000` to `12000` across all three stochastic MSD tests,
+  widening the `±5%` window from `~2.24σ` to `~3.87σ` to prevent statistical false negatives.
+- **52.2**: states the required `<= 1e-8` ODE integration tolerance explicitly.
+- **64.6**: removes the contradictory hardcoded `set epsilon = sigma = m = 1` wording and
+  adds an interacting Lennard-Jones (`epsilon = 1.0`) equilibrium GCMC check alongside the
+  ideal-gas (`epsilon = 0`) check (rejecting, e.g., a deletion `ΔU` sign bug in saved
+  no-background runs that previously passed under `epsilon = 0`).
+- **50.1**: adds a paramagnetic `T = 2.0` cold-start check and `{-1, +1}` spin-domain
+  validation to reject `T = 0` greedy descent and factor-of-2 `ΔE` bugs.
+- **79.1**: adds a closed-form check at `m = 2.5, omega = 3.0` so omitted mass factors or
+  `omega`-vs-`omega**2` errors cannot pass via `m = omega = 1.0`.
+
+Regression tests run without the large HDF5 file:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_v23_refinements.py' -v
+```
 
 ## v2.2 field and spectrum checks
 

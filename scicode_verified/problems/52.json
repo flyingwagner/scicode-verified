@@ -21,7 +21,7 @@
   },
   {
    "step_number": "52.2",
-   "step_description_prompt": "Define a function to perform the integral of $y'$ for given values of $l$ and $\\varepsilon$ over a range of $r$ using Schroed_deriv(y,r,l,En) function. Start the integration from large $r$. After integration, normalize the result using Simpson's rule for numerical integration.",
+   "step_description_prompt": "Define a function to perform the integral of $y'$ for given values of $l$ and $\\varepsilon$ over a range of $r$ using Schroed_deriv(y,r,l,En) function. Start the integration from large $r$. After integration, normalize the result using Simpson's rule for numerical integration. Integrate the ODE to high accuracy (with relative and absolute tolerances at most 1e-8) so that the normalized radial wavefunction converges across the grid.",
    "step_background": "",
    "ground_truth_code": null,
    "function_header": "def SolveSchroedinger(y0, En, l, R):\n    '''Integrate the derivative of y within a certain radius\n    Input \n    y0: Initial guess for function and derivative, list of floats: [u0, u0']\n    En: energy, float\n    l:  angular momentum quantum number, int\n    R:  an 1d array (logspace) of radius (float), ascending\n    Output\n    ur: 1D numpy array of floats, the normalized u(r) at each point of R (same order as R)\n    '''",

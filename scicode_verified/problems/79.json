@@ -16,7 +16,7 @@
     "v0 = np.sqrt(2 * 0.1)\nx0 = 0.0\nm = 1.0\nomega = 1.0\ndt = 0.1\nassert np.allclose(Verlet(v0, x0, m, dt, omega), target)",
     "v0 = np.sqrt(2 * 0.1)\nx0 = 0.0\nm = 1.0\nomega = 1.0\ndt = 0.01\nassert np.allclose(Verlet(v0, x0, m, dt, omega), target)",
     "v0 = np.sqrt(2)\nx0 = 0.0\nm = 1.0\nomega = 1.0\ndt = 0.001\nassert np.allclose(Verlet(v0, x0, m, dt, omega), target)",
-    "v0 = 0.5\nx0 = 1.0\nm = 1.0\nomega = 1.0\ndt = 0.1\nassert np.allclose(Verlet(v0, x0, m, dt, omega), target)"
+    "v0 = 0.5\nx0 = 1.0\nm = 1.0\nomega = 1.0\ndt = 0.1\nassert np.allclose(Verlet(v0, x0, m, dt, omega), target)\nassert np.allclose(Verlet(0.4, 1.2, 2.5, 0.1, 3.0), [-0.6737, 1.186])"
    ],
    "return_line": "    return [vt, xt]"
   },
