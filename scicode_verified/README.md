@@ -160,11 +160,11 @@ Edit only these source files when changing the dataset.
 | `test_data_cleaned.h5` | `eval_clean/build_clean_h5.py` | Corrected frozen grading targets |
 
 `test_data_cleaned.h5` is approximately 1.1 GB and is intentionally not stored in Git.
-Download the matching [v2.2 Hugging Face release](https://huggingface.co/datasets/shhu2001/SciCode-Verified/tree/v2.2):
+Download the matching [v2.3 Hugging Face release](https://huggingface.co/datasets/shhu2001/SciCode-Verified/tree/v2.3):
 
 ```bash
 hf download shhu2001/SciCode-Verified test_data_cleaned.h5 \
-  --repo-type dataset --revision v2.2 --local-dir scicode_verified
+  --repo-type dataset --revision v2.3 --local-dir scicode_verified
 ```
 
 Expected HDF5 MD5:

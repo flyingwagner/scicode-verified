@@ -106,14 +106,14 @@ Download the released grading targets from Hugging Face and verify their checksu
 ```bash
 hf download shhu2001/SciCode-Verified test_data_cleaned.h5 \
   --repo-type dataset \
-  --revision v2.2 \
+  --revision v2.3 \
   --local-dir scicode_verified
 md5sum scicode_verified/test_data_cleaned.h5
 # 32c5602f2bf08393f917f03ff0b80d40
 ```
 
 The GitHub [`data` release](https://github.com/flyingwagner/scicode-verified/releases/tag/data)
-retains the historical **v2** targets. They are not interchangeable with the v2.2 HDF5;
+retains the historical **v2** targets. They are not interchangeable with the v2.2/v2.3 HDF5;
 download the matching version above for the current checkout.
 
 Run a one-problem smoke test:
