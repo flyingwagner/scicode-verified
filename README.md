@@ -14,7 +14,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2608.04975-b31b1b.svg)](https://arxiv.org/abs/2608.04975)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-Dataset-FFD21E)](https://huggingface.co/datasets/shhu2001/SciCode-Verified)
-[![Dataset](https://img.shields.io/badge/dataset-v2.3-4c6ef5)](scicode_verified/manifest.json)
+[![Dataset](https://img.shields.io/badge/dataset-v2.4-4c6ef5)](scicode_verified/manifest.json)
 [![Problems](https://img.shields.io/badge/problems-64-7950f2)](scicode_verified/problems_test.jsonl)
 [![Scored subproblems](https://img.shields.io/badge/scored_subproblems-287-9c36b5)](scicode_verified/manifest.json)
 [![License](https://img.shields.io/badge/license-Apache--2.0-2f9e44)](eval_clean/vendor/LICENSE)
@@ -23,6 +23,12 @@
 
 ## News
 
+- **December 2026 — v2.4:** Added explicit input/output beam-translation expansion conventions
+  and corrected the background rotation/axial-shift index order in **22.3**; specified the
+  per-particle first-order-in-`dt` collision-probability convention in **80.7**
+  ([`ledger/R11.jsonl`](ledger/R11.jsonl)). Frozen HDF5 targets are unchanged from `v2.2`/`v2.3`
+  (`md5: 32c5602f2bf08393f917f03ff0b80d40`). See the
+  [v2.4 notes](scicode_verified/README.md#v24-convention-and-background-formula-fixes).
 - **December 2026 — v2.3:** Clarified boundary-condition ordering in **13.9** (and **13.10**),
   checkpoint indexing in **13.13**/**13.15**, ODE tolerance in **52.2**, and reduced-unit
   parameters in **64.6**; increased Monte Carlo sample size in **14.2** (`Navg=12000`) and
@@ -106,14 +112,14 @@ Download the released grading targets from Hugging Face and verify their checksu
 ```bash
 hf download shhu2001/SciCode-Verified test_data_cleaned.h5 \
   --repo-type dataset \
-  --revision v2.3 \
+  --revision v2.4 \
   --local-dir scicode_verified
 md5sum scicode_verified/test_data_cleaned.h5
 # 32c5602f2bf08393f917f03ff0b80d40
 ```
 
 The GitHub [`data` release](https://github.com/flyingwagner/scicode-verified/releases/tag/data)
-retains the historical **v2** targets. They are not interchangeable with the v2.2/v2.3 HDF5;
+retains the historical **v2** targets. They are not interchangeable with the v2.2–v2.4 HDF5;
 download the matching version above for the current checkout.
 
 Run a one-problem smoke test:

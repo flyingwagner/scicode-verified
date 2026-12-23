@@ -1,6 +1,6 @@
 # SciCode-Verified dataset
 
-This directory contains the source of truth and the derived v2.3 release for the corrected
+This directory contains the source of truth and the derived v2.4 release for the corrected
 SciCode test benchmark.
 
 ## Release snapshot
@@ -12,11 +12,32 @@ SciCode test benchmark.
 | Scored subproblems | 287 |
 | Problem files changed from upstream | 63 |
 | Problems with target patches | 40 |
-| Dataset version | v2.3 |
+| Dataset version | v2.4 |
 
 The three unscored subproblems (`13.6`, `62.1`, and `76.3`) are official SciCode skip steps. Their
 reference implementations are inserted into the cumulative program for later steps, but they are
 not generated or counted.
+
+## v2.4 convention and background-formula fixes
+
+Round [`ledger/R11.jsonl`](../ledger/R11.jsonl) clarifies two subproblem specifications and fixes a
+background basis-translation formula, without altering any frozen HDF5 target values
+(`test_data_cleaned.h5` retains the `v2.2`/`v2.3` MD5 `32c5602f2bf08393f917f03ff0b80d40`):
+
+- **22.3**: explicitly states the input/output beam-translation expansion convention
+  ($\psi(\mathbf{r}) = \sum B_l^s R_l^s(\mathbf{r})$ and
+  $\psi(\mathbf{r} - \mathbf{r}_0) = \sum BR_n^m R_n^m(\mathbf{r})$) in the subproblem prompt,
+  defines $\mathbf{r}_p = \mathbf{r}_q - \mathbf{r}_0$ in `step_background`, and fixes the
+  swapped rotation/translation factors in the background identity to
+  $T_l^{s\nu}(Q^{-1})\,T_n^{\nu m}(Q)\,(R\mid R)_{nl}^\nu(r_0)$.
+- **80.7**: specifies per-particle independence and the first-order-in-`dt` per-step collision
+  probability convention required by the `nu * dt = 0.2` (`5%` tolerance) test cases.
+
+Regression tests run without requiring network access:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_v24_refinements.py' -v
+```
 
 ## v2.3 specification and verifier refinements
 
@@ -160,11 +181,11 @@ Edit only these source files when changing the dataset.
 | `test_data_cleaned.h5` | `eval_clean/build_clean_h5.py` | Corrected frozen grading targets |
 
 `test_data_cleaned.h5` is approximately 1.1 GB and is intentionally not stored in Git.
-Download the matching [v2.3 Hugging Face release](https://huggingface.co/datasets/shhu2001/SciCode-Verified/tree/v2.3):
+Download the matching [v2.4 Hugging Face release](https://huggingface.co/datasets/shhu2001/SciCode-Verified/tree/v2.4):
 
 ```bash
 hf download shhu2001/SciCode-Verified test_data_cleaned.h5 \
-  --repo-type dataset --revision v2.3 --local-dir scicode_verified
+  --repo-type dataset --revision v2.4 --local-dir scicode_verified
 ```
 
 Expected HDF5 MD5:

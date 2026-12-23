@@ -21,11 +21,11 @@ python -m pip install --upgrade pip
 python -m pip install openai h5py numpy scipy matplotlib sympy huggingface_hub
 ```
 
-Download the v2.3 grading targets before evaluating the current dataset:
+Download the v2.4 grading targets before evaluating the current dataset:
 
 ```bash
 hf download shhu2001/SciCode-Verified test_data_cleaned.h5 \
-  --repo-type dataset --revision v2.3 --local-dir scicode_verified
+  --repo-type dataset --revision v2.4 --local-dir scicode_verified
 ```
 
 ## Minimal run
